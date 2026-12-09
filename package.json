@@ -1,0 +1,15 @@
+{
+  "name": "@wonzt/pe-triage",
+  "version": "0.1.0",
+  "description": "Static PE triage heuristics: RWX sections, entropy, entry outside .text, suspicious imports",
+  "type": "module",
+  "bin": {
+    "pe-triage": "bin/pe-triage.mjs"
+  },
+  "license": "MIT",
+  "files": [
+    "bin",
+    "README.md",
+    "LICENSE"
+  ]
+}
