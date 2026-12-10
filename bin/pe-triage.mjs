@@ -161,9 +161,10 @@ export function triage(path) {
 const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 if (isMain) {
   const [, , file, ...rest] = process.argv;
-  if (!file) {
-    console.error("usage: node pe-triage.mjs <file> [--json]");
-    process.exit(1);
+  if (!file || file === "--help" || file === "-h") {
+    console.log("usage: pe-triage <file> [--json]");
+    console.log("static PE heuristics only; exit 0 = parsed, 1 = not a PE");
+    process.exit(file ? 0 : 1);
   }
   try {
     const r = triage(file);
