@@ -1,0 +1,16 @@
+name: ci
+
+on: [push, pull_request]
+
+jobs:
+  smoke:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: help
+        run: node bin/pe-triage.mjs --help
+      - name: triage a real PE
+        run: node bin/pe-triage.mjs "$env:WINDIR\System32\cmd.exe"
